@@ -1,0 +1,49 @@
+HOW TO PUSH UPDATES TO GITHUB
+================================
+
+Your repository: https://github.com/Nidhi-x/hrms-system
+
+METHOD 1: Using VS Code (Recommended)
+--------------------------------------
+1. Open this project folder in VS Code
+2. Press Ctrl+Shift+G (or click Source Control icon on left)
+3. You'll see all changed files
+4. Click "+" icon next to "Changes" to stage all files
+5. Type commit message: "Add complete HRMS application with deployment"
+6. Click the checkmark (✓) to commit
+7. Click "..." menu → Push
+8. Done! Changes pushed to GitHub
+
+METHOD 2: Using GitHub Desktop
+-------------------------------
+1. Open GitHub Desktop
+2. File → Add Local Repository
+3. Choose: C:\Users\Nidhi\Desktop\New_Project
+4. You'll see all changes in left panel
+5. Add commit message: "Add complete HRMS application"
+6. Click "Commit to main"
+7. Click "Push origin" button at top
+8. Done!
+
+METHOD 3: Install Git and use Command Line
+-------------------------------------------
+1. Download Git: https://git-scm.com/download/win
+2. Install Git
+3. Restart your terminal
+4. Run these commands:
+
+cd C:\Users\Nidhi\Desktop\New_Project
+git add .
+git commit -m "Add complete HRMS application with deployment"
+git push origin main
+
+WHAT'S INCLUDED IN THIS UPDATE:
+--------------------------------
+✅ Complete React frontend
+✅ Flask backend API
+✅ Vercel deployment configuration
+✅ README.md with documentation
+✅ All source code
+✅ Working live demo: https://krmu-dusky.vercel.app
+
+After pushing, your GitHub repository will be updated with all the latest code!

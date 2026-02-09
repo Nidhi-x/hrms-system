@@ -4,8 +4,6 @@ import "./App.css";
 
 function App() {
   const [employees, setEmployees] = useState([]);
-  const [attendance, setAttendance] = useState([]);
-  const [selectedEmployees, setSelectedEmployees] = useState([]);
   const [viewName,setViewName]=useState("");
   const [history,setHistory]=useState([]);
   const [toast, setToast] = useState({ show: false, message: "", type: "" });
@@ -26,7 +24,7 @@ function App() {
     status: ""
   });
 
-  const API = "http://127.0.0.1:8000/api";
+  const API = "/api";
 
   const showToast = (message, type) => {
     setToast({ show: true, message, type });
@@ -41,20 +39,13 @@ function App() {
       .then(data => setEmployees(data));
   };
 
-  const loadAttendance = () => {
-    fetch(`${API}/get_attendance/`)
-      .then(res => res.json())
-      .then(data => setAttendance(data));
-  };
-
   useEffect(() => {
     loadEmployees();
-    loadAttendance();
   }, []);
 
 const addEmployee = () => {
   // Frontend email validation
-  const emailPattern = /^[\w\.-]+@[\w\.-]+\.\w+$/;
+  const emailPattern = /^[\w.-]+@[\w.-]+\.\w+$/;
   
   if (!empForm.emp_id || !empForm.name || !empForm.email || !empForm.department) {
     showToast("All fields are required", "error");
@@ -66,7 +57,7 @@ const addEmployee = () => {
     return;
   }
 
-  fetch("http://127.0.0.1:8000/api/add_employee/",{
+  fetch(`${API}/add_employee/`,{
     method:"POST",
     headers:{"Content-Type":"application/json"},
     body:JSON.stringify(empForm)
@@ -109,7 +100,7 @@ const addEmployee = () => {
 
 const markAttendance = () => {
 
-fetch("http://127.0.0.1:8000/api/attendance/",{
+fetch(`${API}/attendance/`,{
   method:"POST",
   headers:{"Content-Type":"application/json"},
   body:JSON.stringify({
@@ -367,7 +358,7 @@ style={{padding:"6px",cursor:"pointer"}}
 onClick={()=>{
 setViewName(emp.name+" - "+emp.emp_id);
 
-fetch(`http://127.0.0.1:8000/api/attendance/${emp.id}`)
+fetch(`${API}/attendance/${emp.id}`)
 .then(res=>res.json())
 .then(data=>setHistory(data));
 }}>
